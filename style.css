@@ -33,7 +33,7 @@
 html {
   -webkit-text-size-adjust: 100%;
   scroll-behavior: smooth;
-  scroll-padding-top: 1rem;
+  scroll-padding-top: 4rem;
 }
 
 body {
@@ -71,11 +71,18 @@ a:hover { color: var(--link-hover); border-bottom-color: currentColor; }
   align-items: baseline;
   flex-wrap: wrap;
   gap: 0.6rem 1.2rem;
+  padding-top: 0.75rem;
   padding-bottom: 1rem;
   margin-bottom: 2.4rem;
   border-bottom: 1px solid var(--rule);
   font-family: var(--sans);
   font-size: 0.85rem;
+
+  /* ---- Sticky header ---- */
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: var(--bg);
 }
 .topbar .nav {
   display: flex;
