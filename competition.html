@@ -241,6 +241,21 @@
     border-bottom: none;
   }
   .paper-entry .links a:hover { text-decoration: underline; }
+  .paper-entry .paper-badge {
+    display: inline-block;
+    font-family: var(--mono);
+    font-size: 0.66rem;
+    font-weight: 500;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    padding: 0.15em 0.5em;
+    border: 1px solid currentColor;
+    border-radius: 4px;
+    margin-inline-start: 0.55rem;
+    vertical-align: middle;
+    opacity: 0.7;
+    white-space: nowrap;
+  }
 
   /* ---- Resource list ---- */
   .resources {
@@ -325,9 +340,9 @@
   <!-- ============ TOPBAR ============ -->
   <div class="topbar">
     <nav class="nav" aria-label="Main">
-      <a href="index.html#about">
-        <span data-lang-content="en">About</span>
-        <span data-lang-content="fa">درباره</span>
+      <a href="index.html#home">
+        <span data-lang-content="en">Home</span>
+        <span data-lang-content="fa">خانه</span>
       </a>
       <a href="index.html#news">
         <span data-lang-content="en">News</span>
@@ -580,20 +595,20 @@
       <p class="body" data-lang-content="en" dir="ltr" lang="en">StrikeForce already has research behind it. Three studies use it as their testbed, and all are part of the same broader project this competition grows out of.</p>
       <p class="body" data-lang-content="fa" dir="rtl" lang="fa">StrikeForce از قبل پشتوانه‌ی پژوهشی دارد. سه مطالعه از این محیط به‌عنوان testbed خود استفاده کرده‌اند، و همه بخشی از همان پروژه‌ی بزرگ‌تری هستند که این مسابقه از دل آن بیرون آمده.</p>
 
-      <div class="papers" data-lang-content="en" dir="ltr" lang="en">
+        <div class="papers" data-lang-content="en" dir="ltr" lang="en">
         <div class="paper-entry">
           <div class="kicker">Testbed · POMDPs · Multi-agent</div>
           <h3>StrikeForce: A 2D Partially Observable Battle-Arena Testbed for Imitation Learning and Multi-Agent Research</h3>
-          <p>The environment paper itself: documents the world, observation and action spaces, software architecture, networking protocol, checkpoint-transfer service, and measured CPU/memory footprint.</p>
+          <p>The environment paper itself: documents the world, observation and action spaces, software architecture, networking protocol, checkpoint-transfer service, and measured CPU/memory footprint. An open-source, accessible testbed for budget-constrained RL/IL research, and the shared infrastructure for the other studies.</p>
           <div class="links">
             <a href="https://doi.org/10.13140/RG.2.2.24446.96326" target="_blank" rel="noopener">DOI</a>
             <a href="https://github.com/bistoyek21-ric/StrikeForce" target="_blank" rel="noopener">GitHub</a>
           </div>
         </div>
         <div class="paper-entry">
-          <div class="kicker">Imitation learning · POMDPs</div>
+          <div class="kicker">Efficient Temporal Credit-Assignment · POMDPs</div>
           <h3>No Back-Propagation Through Time via Future Action Prediction</h3>
-          <p>A decoupled imitation-learning architecture that removes BPTT from the perception backbone: a Future-Action Predictor trained only to forecast the expert's next actions, feeding a bounded-window Transformer aggregator through a stop-gradient boundary.</p>
+          <p>A decoupled architecture that removes BPTT from the perception backbone. A Future-Action Predictor forecasts the expert's future actions to learn representations, while a bounded-window Transformer aggregates detached representations, observations, and action history into policy outputs. Input tokens are detached, avoiding temporal Jacobian products and yielding O(H²) memory independent of episode length T, and a credit-assignment horizon H independent of graph depth.</p>
           <div class="links">
             <a href="https://doi.org/10.13140/RG.2.2.18971.43049" target="_blank" rel="noopener">DOI</a>
             <a href="https://github.com/kasrafouladi/StrikeForce-No-BPTT-via-FAP" target="_blank" rel="noopener">GitHub</a>
@@ -602,9 +617,18 @@
         <div class="paper-entry">
           <div class="kicker">Continual learning · Model repair</div>
           <h3>Targeted Behavioral Repair with Contaminated Anchors</h3>
-          <p>Studies correcting a specific, identified failure in an already-trained StrikeForce policy without retraining from scratch, combining parameter-space (EWC) and output-space (KD) preservation, and formalizing the case where the anchor set used for preservation is not itself failure-free.</p>
+          <p>Corrects an identified failure in a converged StrikeForce policy without retraining from scratch, combining cross-entropy on a corrective dataset, Elastic Weight Consolidation (EWC) in parameter space, and Kullback-Leibler divergence (KD) on an anchor batch's output space. Formalizes the case where the anchor set is itself contaminated with the failure, deriving a local convergence proof and characterizing how contamination rate impacts equilibrium.</p>
           <div class="links">
             <a href="https://doi.org/10.13140/RG.2.2.11421.68328" target="_blank" rel="noopener">DOI</a>
+            <a href="https://github.com/kasrafouladi/StrikeForce-No-BPTT-via-FAP" target="_blank" rel="noopener">GitHub</a>
+          </div>
+        </div>
+        <div class="paper-entry">
+          <div class="kicker">Efficient Temporal Credit-Assignment · Multi-agent RL</div>
+          <h3>TINAS: Transformer Interaction among N Agents with Shared Parameters <span class="paper-badge">In Progress</span></h3>
+          <p>An efficiency solution to multi-agent RL that decouples credit-assignment horizon from autograd graph depth. TINAS introduces future-gradient injection: the receiver's future loss trains the sender's message and its positional encoding, with a two-pass backward algorithm avoiding the full temporal gradient graph. Convergence against a fully-attached reference is analyzed and the STE bias bounded — theory complete, empirical evaluation ongoing.</p>
+          <div class="links">
+            <a href="https://doi.org/10.13140/RG.2.2.24504.71689" target="_blank" rel="noopener">DOI</a>
             <a href="https://github.com/kasrafouladi/StrikeForce-No-BPTT-via-FAP" target="_blank" rel="noopener">GitHub</a>
           </div>
         </div>
@@ -614,16 +638,16 @@
         <div class="paper-entry">
           <div class="kicker">Testbed · POMDPs · Multi-agent</div>
           <h3>StrikeForce: A 2D Partially Observable Battle-Arena Testbed for Imitation Learning and Multi-Agent Research</h3>
-          <p>خودِ مقاله‌ی محیط: دنیا، فضاهای مشاهده و اکشن، معماری نرم‌افزار، پروتکل شبکه، سرویس انتقال checkpoint، و ردپای CPU/حافظه‌ی اندازه‌گیری‌شده را مستند می‌کند.</p>
+          <p>خودِ مقاله‌ی محیط: دنیا، فضاهای مشاهده و اکشن، معماری نرم‌افزار، پروتکل شبکه، سرویس انتقال checkpoint، و ردپای CPU/حافظه‌ی اندازه‌گیری‌شده را مستند می‌کند. یک بستر آزمایشی متن‌باز و در دسترس برای پژوهش‌های RL/IL با بودجه‌ی محدود، و زیرساخت مشترک برای مطالعات دیگر.</p>
           <div class="links">
             <a href="https://doi.org/10.13140/RG.2.2.24446.96326" target="_blank" rel="noopener">DOI</a>
             <a href="https://github.com/bistoyek21-ric/StrikeForce" target="_blank" rel="noopener">GitHub</a>
           </div>
         </div>
         <div class="paper-entry">
-          <div class="kicker">Imitation Learning · POMDPs</div>
+          <div class="kicker">Efficient Temporal Credit-Assignment · POMDPs</div>
           <h3>No Back-Propagation Through Time via Future Action Prediction</h3>
-          <p>یک معماری Imitation Learning جداشده که BPTT را از بک‌بون ادراکی حذف می‌کند: یک Future-Action Predictor که فقط برای پیش‌بینی اکشن‌های بعدی خبره آموزش دیده، که خروجی‌اش از پشت یک مرز stop-gradient وارد یک Transformer aggregator با پنجره‌ی محدود می‌شود.</p>
+          <p>یک معماری جداشده که BPTT را به‌طور کامل از بک‌بون ادراکی حذف می‌کند. یک Future-Action Predictor اکشن‌های آینده‌ی خبره را برای یادگیری بازنمایی پیش‌بینی می‌کند، در حالی که یک Transformer با پنجره‌ی محدود، بازنمایی‌های جدا‌شده، مشاهدات و تاریخچه‌ی اکشن را به خروجی policy تجمیع می‌کند. با جدا کردن توکن‌های ورودی، از ضرب‌های ژاکوبی زمانی در مسیر آموزش بک‌بون اجتناب می‌کند — با حافظه‌ی O(H²) مستقل از طول اپیزود T، و افق تخصیص اعتبار H مستقل از عمق گراف.</p>
           <div class="links">
             <a href="https://doi.org/10.13140/RG.2.2.18971.43049" target="_blank" rel="noopener">DOI</a>
             <a href="https://github.com/kasrafouladi/StrikeForce-No-BPTT-via-FAP" target="_blank" rel="noopener">GitHub</a>
@@ -632,9 +656,18 @@
         <div class="paper-entry">
           <div class="kicker">Continual Learning · Model Repair</div>
           <h3>Targeted Behavioral Repair with Contaminated Anchors</h3>
-          <p>بررسی تصحیح یک خطای رفتاری مشخص در یک policy از‌پیش‌آموزش‌دیده‌ی StrikeForce، بدون آموزش دوباره از صفر؛ با ترکیب preservation در فضای پارامتر (EWC) و فضای خروجی (KD)، و صورت‌بندی حالتی که مجموعه‌ی anchor مورد استفاده برای preservation خودش هم عاری از خطا نیست.</p>
+          <p>تصحیح یک خطای شناسایی‌شده در یک policy همگراشده‌ی StrikeForce بدون آموزش از صفر، با ترکیب cross-entropy روی دیتاست تصحیح، Elastic Weight Consolidation (EWC) در فضای پارامتر، و واگرایی Kullback-Leibler (KD) روی فضای خروجی یک batch از anchorها. صورت‌بندی حالتی که خود مجموعه‌ی anchor آلوده به خطاست، با اثبات همگرایی محلی و تحلیل اثر نرخ آلودگی بر تعادل.</p>
           <div class="links">
             <a href="https://doi.org/10.13140/RG.2.2.11421.68328" target="_blank" rel="noopener">DOI</a>
+            <a href="https://github.com/kasrafouladi/StrikeForce-No-BPTT-via-FAP" target="_blank" rel="noopener">GitHub</a>
+          </div>
+        </div>
+        <div class="paper-entry">
+          <div class="kicker">Efficient Temporal Credit-Assignment · Multi-agent RL</div>
+          <h3>TINAS: Transformer Interaction among N Agents with Shared Parameters <span class="paper-badge">در حال انجام</span></h3>
+          <p>یک راه‌حل کارآمد برای یادگیری تقویتی چندعامله که افق تخصیص اعتبار را از عمق گراف autograd جدا می‌کند. TINAS تزریق گرادیان آینده را معرفی می‌کند: از تابع افت آینده‌ی گیرنده برای آموزش پیام فرستنده و encoding موقعیتی‌اش استفاده می‌شود، با یک الگوریتم two-pass backward که از گراف کامل گرادیان زمانی پرهیز می‌کند. همگرایی در برابر یک مرجع کاملاً متصل تحلیل شده و بایاس STE کران‌دار شده است؛ نظریه کامل، ارزیابی تجربی در جریان است.</p>
+          <div class="links">
+            <a href="https://doi.org/10.13140/RG.2.2.24504.71689" target="_blank" rel="noopener">DOI</a>
             <a href="https://github.com/kasrafouladi/StrikeForce-No-BPTT-via-FAP" target="_blank" rel="noopener">GitHub</a>
           </div>
         </div>
