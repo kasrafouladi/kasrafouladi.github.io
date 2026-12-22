@@ -25,7 +25,7 @@
   --mono: 'IBM Plex Mono', ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
   --fa: 'Vazirmatn', Tahoma, 'Segoe UI', sans-serif;
 
-  --content: 760px;
+  --content: 1080px;
   --pad: clamp(1.1rem, 4vw, 2rem);
 }
 
@@ -73,6 +73,7 @@ a:hover { color: var(--link-hover); border-bottom-color: currentColor; }
   gap: 0.6rem 1.2rem;
   padding-top: 0.75rem;
   padding-bottom: 1rem;
+  padding-inline: 0.75rem;
   margin-bottom: 2.4rem;
   border-bottom: 1px solid var(--rule);
   font-family: var(--sans);
@@ -342,10 +343,11 @@ p.body em { font-style: italic; }
 /* ---- Contact list ---- */
 .contact-list {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr));
   gap: 0.2rem 1.6rem;
   font-size: 0.94rem;
 }
+
 .contact-list a,
 .contact-list span {
   display: flex;
