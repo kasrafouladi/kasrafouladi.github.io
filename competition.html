@@ -13,6 +13,10 @@
 <style>
   /* ---- Competition-specific styling ---- */
 
+  html {
+    scroll-padding-top: calc(var(--topbar-h, 3.2rem) + var(--tabs-h, 2.7rem) + 0.75rem);
+  }
+
   .comp-intro { margin-bottom: 2.4rem; }
   .comp-intro h1 {
     font-family: var(--serif);
@@ -49,36 +53,57 @@
   }
   .comp-meta .v { color: var(--ink); }
 
-  /* ---- Tabs ---- */
+  /* ---- Tabs (sticky like header) ---- */
   .tabs {
     display: flex;
     flex-wrap: wrap;
     gap: 0.2rem 1.6rem;
+    padding-top: 0.55rem;
     padding-bottom: 0.8rem;
     margin-bottom: 2rem;
     border-bottom: 1px solid var(--rule);
     font-family: var(--sans);
     font-size: 0.88rem;
+
+    position: sticky;
+    top: var(--topbar-h, 3.2rem);
+    z-index: 90;
+    background: var(--bg);
   }
-  .tabs button {
+  .tabs a {
+    display: inline-flex;
+    align-items: center;
     background: none;
     border: none;
+    border-bottom: 2px solid transparent;
+    border-radius: 0;
     cursor: pointer;
     padding: 0.35rem 0;
     font: inherit;
     color: var(--ink-mute);
-    border-bottom: 2px solid transparent;
+    text-decoration: none;
     transition: color 0.15s, border-color 0.15s;
     letter-spacing: 0.01em;
   }
-  .tabs button:hover { color: var(--ink); }
-  .tabs button[aria-selected="true"] {
+  .tabs a:hover {
+    color: var(--ink);
+    border-bottom-color: transparent;
+  }
+  .tabs a[aria-selected="true"] {
     color: var(--ink);
     border-bottom-color: var(--ink);
     font-weight: 600;
   }
+
   .tabpanel { display: none; }
   .tabpanel.active { display: block; }
+
+  html[data-active-tab="overview"] #overview,
+  html[data-active-tab="format"] #format,
+  html[data-active-tab="research"] #research,
+  html[data-active-tab="resources"] #resources {
+    display: block;
+  }
 
   /* ---- Feature grid ---- */
   .features {
@@ -333,6 +358,15 @@
     .flow { font-size: 0.85rem; }
   }
 </style>
+
+<script>
+  (function () {
+    var valid = ['overview', 'format', 'research', 'resources'];
+    var h = (window.location.hash || '').replace('#', '');
+    var active = valid.indexOf(h) !== -1 ? h : 'overview';
+    document.documentElement.setAttribute('data-active-tab', active);
+  })();
+</script>
 </head>
 <body>
 <div class="page">
@@ -340,7 +374,7 @@
   <!-- ============ TOPBAR ============ -->
   <div class="topbar">
     <nav class="nav" aria-label="Main">
-      <a href="index.html#home">
+      <a href="index.html">
         <span data-lang-content="en">Home</span>
         <span data-lang-content="fa">خانه</span>
       </a>
@@ -429,26 +463,26 @@
 
   <!-- ============ TABS ============ -->
   <nav class="tabs" role="tablist" aria-label="Sections">
-    <button role="tab" data-tab="overview" aria-selected="true">
+    <a role="tab" href="#overview" data-tab="overview" aria-controls="overview" aria-selected="true">
       <span data-lang-content="en">Overview</span>
       <span data-lang-content="fa">معرفی</span>
-    </button>
-    <button role="tab" data-tab="format" aria-selected="false">
+    </a>
+    <a role="tab" href="#format" data-tab="format" aria-controls="format" aria-selected="false">
       <span data-lang-content="en">Format &amp; Rules</span>
       <span data-lang-content="fa">فرمت و قوانین</span>
-    </button>
-    <button role="tab" data-tab="research" aria-selected="false">
+    </a>
+    <a role="tab" href="#research" data-tab="research" aria-controls="research" aria-selected="false">
       <span data-lang-content="en">Research</span>
       <span data-lang-content="fa">پژوهش</span>
-    </button>
-    <button role="tab" data-tab="resources" aria-selected="false">
+    </a>
+    <a role="tab" href="#resources" data-tab="resources" aria-controls="resources" aria-selected="false">
       <span data-lang-content="en">Resources</span>
       <span data-lang-content="fa">منابع</span>
-    </button>
+    </a>
   </nav>
 
   <!-- ============ TAB 01 — OVERVIEW ============ -->
-  <section class="tabpanel active" data-panel-id="overview">
+  <section class="tabpanel active" id="overview" data-panel-id="overview">
     <section class="s">
       <h2 data-lang-content="en">The environment</h2>
       <h2 data-lang-content="fa">درباره‌ی محیط</h2>
@@ -537,7 +571,7 @@
   </section>
 
   <!-- ============ TAB 02 — FORMAT & RULES ============ -->
-  <section class="tabpanel" data-panel-id="format">
+  <section class="tabpanel" id="format" data-panel-id="format">
     <section class="s">
       <h2 data-lang-content="en">How the competition works</h2>
       <h2 data-lang-content="fa">مسابقه چطور برگزار می‌شود؟</h2>
@@ -607,7 +641,7 @@
   </section>
 
   <!-- ============ TAB 03 — RESEARCH ============ -->
-  <section class="tabpanel" data-panel-id="research">
+  <section class="tabpanel" id="research" data-panel-id="research">
     <section class="s">
       <h2 data-lang-content="en">Built on active research</h2>
       <h2 data-lang-content="fa">بر پایه‌ی پژوهش فعال</h2>
@@ -696,7 +730,7 @@
   </section>
 
   <!-- ============ TAB 04 — RESOURCES ============ -->
-  <section class="tabpanel" data-panel-id="resources">
+  <section class="tabpanel" id="resources" data-panel-id="resources">
     <section class="s">
       <h2 data-lang-content="en">Resources</h2>
       <h2 data-lang-content="fa">منابع</h2>
@@ -793,8 +827,125 @@
   var root = document.documentElement;
   var btnEn = document.getElementById('btn-en');
   var btnFa = document.getElementById('btn-fa');
-  var tabs = Array.prototype.slice.call(document.querySelectorAll('.tabs button'));
+  var topbar = document.querySelector('.topbar');
+  var tabsNav = document.querySelector('.tabs');
+  var tabs = Array.prototype.slice.call(document.querySelectorAll('.tabs [role="tab"]'));
   var panels = Array.prototype.slice.call(document.querySelectorAll('.tabpanel'));
+
+  var validTabs = ['overview', 'format', 'research', 'resources'];
+  var initialHashRaw = (window.location.hash || '').replace('#', '');
+  var hasInitialHash = validTabs.indexOf(initialHashRaw) !== -1;
+  var currentTab = hasInitialHash ? initialHashRaw : 'overview';
+  var ignoreHashChange = false;
+  var userInteracted = false;
+
+  function syncHeights() {
+    if (topbar) root.style.setProperty('--topbar-h', topbar.offsetHeight + 'px');
+    if (tabsNav) root.style.setProperty('--tabs-h', tabsNav.offsetHeight + 'px');
+  }
+
+  function scrollToHeading(name, smooth) {
+    var panel = document.getElementById(name);
+    if (!panel) return;
+    syncHeights();
+    var topH = topbar ? topbar.offsetHeight : 0;
+    var tabsH = tabsNav ? tabsNav.offsetHeight : 0;
+    var y = panel.getBoundingClientRect().top + window.pageYOffset - topH - tabsH - 12;
+    if (y < 0) y = 0;
+
+    if (smooth) {
+      window.scrollTo({ top: y, behavior: 'smooth' });
+    } else {
+      var old = root.style.scrollBehavior;
+      root.style.scrollBehavior = 'auto';
+      window.scrollTo(0, y);
+      root.style.scrollBehavior = old;
+    }
+  }
+
+  function activateTab(name) {
+    currentTab = name;
+    root.setAttribute('data-active-tab', name);
+    tabs.forEach(function (t) {
+      t.setAttribute('aria-selected', String(t.dataset.tab === name));
+    });
+    panels.forEach(function (p) {
+      p.classList.toggle('active', p.dataset.panelId === name);
+    });
+    syncHeights();
+  }
+
+  function syncFromHash(shouldScroll) {
+    var h = (window.location.hash || '').replace('#', '');
+    var name = validTabs.indexOf(h) !== -1 ? h : 'overview';
+    activateTab(name);
+    if (shouldScroll) scrollToHeading(name, false);
+  }
+
+  function setTab(name) {
+    activateTab(name);
+    var targetHash = '#' + name;
+    if (window.location.hash === targetHash) {
+      scrollToHeading(name, true);
+      return;
+    }
+    try {
+      history.pushState(null, '', targetHash);
+      scrollToHeading(name, true);
+    } catch (err) {
+      ignoreHashChange = true;
+      window.location.hash = name;
+    }
+  }
+
+  syncHeights();
+  activateTab(currentTab);
+
+  if (hasInitialHash) {
+    scrollToHeading(currentTab, false);
+  }
+
+  window.addEventListener('resize', syncHeights);
+  if (window.ResizeObserver) {
+    if (topbar) new ResizeObserver(syncHeights).observe(topbar);
+    if (tabsNav) new ResizeObserver(syncHeights).observe(tabsNav);
+  }
+
+  function realignIfRestored() {
+    if (hasInitialHash && !userInteracted) {
+      scrollToHeading(currentTab, false);
+    }
+  }
+  if (document.fonts && document.fonts.ready && document.fonts.ready.then) {
+    document.fonts.ready.then(realignIfRestored);
+  }
+  window.addEventListener('load', realignIfRestored);
+
+  ['wheel', 'touchstart', 'keydown', 'mousedown'].forEach(function (evt) {
+    window.addEventListener(evt, function () { userInteracted = true; }, { passive: true });
+  });
+
+  tabs.forEach(function (t) {
+    t.addEventListener('click', function (e) {
+      e.preventDefault();
+      setTab(t.dataset.tab);
+    });
+  });
+
+  window.addEventListener('hashchange', function () {
+    if (ignoreHashChange) {
+      ignoreHashChange = false;
+      var h = (window.location.hash || '').replace('#', '');
+      var name = validTabs.indexOf(h) !== -1 ? h : 'overview';
+      activateTab(name);
+      return;
+    }
+    syncFromHash(true);
+  });
+
+  window.addEventListener('popstate', function () {
+    syncFromHash(true);
+  });
 
   function setLang(lang) {
     root.setAttribute('data-lang', lang);
@@ -803,32 +954,13 @@
     btnEn.setAttribute('aria-pressed', String(lang === 'en'));
     btnFa.setAttribute('aria-pressed', String(lang === 'fa'));
     try { localStorage.setItem('sf-lang', lang); } catch (e) {}
+    syncHeights();
   }
-
-  function setTab(name) {
-    tabs.forEach(function (t) {
-      t.setAttribute('aria-selected', String(t.dataset.tab === name));
-    });
-    panels.forEach(function (p) {
-      p.classList.toggle('active', p.dataset.panelId === name);
-    });
-    try { history.replaceState(null, '', '#' + name); } catch (e) {}
-    window.scrollTo({ top: 0, behavior: 'smooth' });
-  }
-
-  tabs.forEach(function (t) {
-    t.addEventListener('click', function () { setTab(t.dataset.tab); });
-  });
 
   try {
     var saved = localStorage.getItem('sf-lang');
     if (saved === 'fa' || saved === 'en') setLang(saved);
   } catch (e) {}
-
-  var initial = (window.location.hash || '').replace('#', '');
-  if (initial && tabs.some(function (t) { return t.dataset.tab === initial; })) {
-    setTab(initial);
-  }
 
   btnEn.addEventListener('click', function () { setLang('en'); });
   btnFa.addEventListener('click', function () { setLang('fa'); });
