@@ -376,34 +376,54 @@
 
   <!-- ============ INTRO ============ -->
   <header class="comp-intro">
-    <h1 data-lang-content="en">StrikeForce Competition</h1>
-    <h1 data-lang-content="fa">مسابقه‌ی StrikeForce</h1>
+    <div class="comp-hero">
 
-    <p class="lead" data-lang-content="en">
-      A research-grade multi-agent battle royale. Agents built by different teams enter the same arena, under partial observation, deciding in real time against opponents they have never seen before. The last agent standing wins.
-    </p>
-    <p class="lead" data-lang-content="fa">
-      یک بتل رویال چندعامله در سطح پژوهشی. ایجنت‌هایی که تیم‌های مختلف ساخته‌اند، هم‌زمان وارد یک میدان مشترک می‌شوند؛ با دید محدود، و در برابر حریف‌هایی که هرگز ندیده‌اند تصمیم می‌گیرند. آخرین ایجنت باقی‌مانده، برنده است.
-    </p>
+      <div class="comp-hero-text">
+        <h1 data-lang-content="en">StrikeForce Competition</h1>
+        <h1 data-lang-content="fa">مسابقه‌ی StrikeForce</h1>
 
-    <div class="comp-meta">
-      <span data-lang-content="en"><span class="k">Date</span><span class="v">Coming soon</span></span>
-      <span data-lang-content="fa"><span class="k">زمان</span><span class="v">به‌زودی اعلام می‌شود</span></span>
-      <span data-lang-content="en"><span class="k">Reward</span><span class="v">Prizes for winners</span></span>
-      <span data-lang-content="fa"><span class="k">پاداش</span><span class="v">جایزه برای برندگان</span></span>
-      <span data-lang-content="en"><span class="k">Compute</span><span class="v">CPU-only, on your laptop</span></span>
-      <span data-lang-content="fa"><span class="k">محاسبات</span><span class="v">فقط CPU، روی لپ‌تاپ خودتان</span></span>
-    </div>
+        <p class="lead" data-lang-content="en">
+          A research-grade multi-agent battle royale. Agents built by different teams enter the same arena, under partial observation, deciding in real time against opponents they have never seen before. The last agent standing wins.
+        </p>
+        <p class="lead" data-lang-content="fa">
+          یک بتل رویال چندعامله در سطح پژوهشی. ایجنت‌هایی که تیم‌های مختلف ساخته‌اند، هم‌زمان وارد یک میدان مشترک می‌شوند؛ با دید محدود، و در برابر حریف‌هایی که هرگز ندیده‌اند تصمیم می‌گیرند. آخرین ایجنت باقی‌مانده، برنده است.
+        </p>
 
-    <div class="cta-row">
-      <a class="btn primary" href="https://github.com/bistoyek21-ric/StrikeForce" target="_blank" rel="noopener">
-        <span data-lang-content="en">GitHub Repository</span>
-        <span data-lang-content="fa">مخزن GitHub</span>
-      </a>
-      <a class="btn" href="https://t.me/StrikeForce21" target="_blank" rel="noopener">
-        <span data-lang-content="en">Telegram Channel</span>
-        <span data-lang-content="fa">کانال تلگرام</span>
-      </a>
+        <div class="comp-meta">
+          <span data-lang-content="en"><span class="k">Date</span><span class="v">Coming soon</span></span>
+          <span data-lang-content="fa"><span class="k">زمان</span><span class="v">به‌زودی اعلام می‌شود</span></span>
+          <span data-lang-content="en"><span class="k">Reward</span><span class="v">Prizes for winners</span></span>
+          <span data-lang-content="fa"><span class="k">پاداش</span><span class="v">جایزه برای برندگان</span></span>
+          <span data-lang-content="en"><span class="k">Compute</span><span class="v">CPU-only, on your laptop</span></span>
+          <span data-lang-content="fa"><span class="k">محاسبات</span><span class="v">فقط CPU، روی لپ‌تاپ خودتان</span></span>
+        </div>
+
+        <div class="cta-row">
+          <a class="btn primary" href="https://github.com/bistoyek21-ric/StrikeForce" target="_blank" rel="noopener">
+            <span data-lang-content="en">GitHub Repository</span>
+            <span data-lang-content="fa">مخزن GitHub</span>
+          </a>
+          <a class="btn" href="https://t.me/StrikeForce21" target="_blank" rel="noopener">
+            <span data-lang-content="en">Telegram Channel</span>
+            <span data-lang-content="fa">کانال تلگرام</span>
+          </a>
+        </div>
+      </div>
+
+      <div class="comp-hero-media">
+        <div class="video-frame" id="comp-video-frame" role="button" tabindex="0" aria-label="Play StrikeForce gameplay video">
+          <video id="comp-video" preload="none" playsinline poster="media/competition/Cover.PNG">
+            <source src="media/competition/GamePlay.mp4" type="video/mp4">
+            Your browser does not support the video tag.
+          </video>
+          <button type="button" class="video-play-btn" id="comp-video-play" aria-label="Play video">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M8 5.14v13.72a1 1 0 0 0 1.52.85l11.14-6.86a1 1 0 0 0 0-1.7L9.52 4.29A1 1 0 0 0 8 5.14z"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+
     </div>
   </header>
 
@@ -812,6 +832,41 @@
 
   btnEn.addEventListener('click', function () { setLang('en'); });
   btnFa.addEventListener('click', function () { setLang('fa'); });
+})();
+
+(function () {
+  var frame = document.getElementById('comp-video-frame');
+  var video = document.getElementById('comp-video');
+  var btn = document.getElementById('comp-video-play');
+  if (!frame || !video || !btn) return;
+
+  function playVideo() {
+    frame.classList.add('is-playing');
+    video.controls = true;
+    var p = video.play();
+    if (p && typeof p.catch === 'function') p.catch(function () {});
+  }
+
+  btn.addEventListener('click', function (e) {
+    e.stopPropagation();
+    playVideo();
+  });
+
+  frame.addEventListener('click', function () {
+    if (!frame.classList.contains('is-playing')) playVideo();
+  });
+
+  frame.addEventListener('keydown', function (e) {
+    if ((e.key === 'Enter' || e.key === ' ') && !frame.classList.contains('is-playing')) {
+      e.preventDefault();
+      playVideo();
+    }
+  });
+
+  video.addEventListener('ended', function () {
+    frame.classList.remove('is-playing');
+    video.controls = false;
+  });
 })();
 </script>
 </body>
