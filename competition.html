@@ -505,7 +505,7 @@
           </div>
           <div class="feature">
             <h3>Open agent interface</h3>
-            <p>An agent plugin implements <code>predict</code>, <code>update</code>, and <code>is_manual</code>. Everything else is up to the team.</p>
+            <p>An agent plugin implements <code>predict</code>, <code>update</code>, <code>is_manual</code>, and <code>flip</code>. Everything else is up to the team (checkout <code>bot-0</code> and <code>bot-bc-fap</code> directories in repo).</p>
           </div>
         </div>
       </div>
@@ -528,7 +528,7 @@
           </div>
           <div class="feature">
             <h3>رابط Agent باز</h3>
-            <p>یک Agent Plugin سه متد <code>predict</code>، <code>update</code> و <code>is_manual</code> را پیاده می‌کند. باقی چیزها دست خود تیم است.</p>
+            <p>یک Agent Plugin سه متد <code>predict</code>، <code>update</code>، <code>is_manual</code> و <code>flip</code> را پیاده می‌کند. باقی چیزها دست خود تیم است (برای درک بهتر پوشه های <code>bot-0</code> و <code>bot-bc-fap</code> را در مخزن چک کنید).</p>
           </div>
         </div>
       </div>
@@ -635,6 +635,9 @@
 
     <span class="cm">// Queried each frame to decide human input vs. plugin output.</span>
     <span class="ty">bool</span> <span class="fn">is_manual</span>();
+    
+    <span class="cm">// Passes the control from model to expert and vice-versa.</span>
+    <span class="ty">bool</span> <span class="fn">flip</span>();
 };</pre>
       </div>
     </section>
